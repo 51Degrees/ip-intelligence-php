@@ -1,7 +1,6 @@
 param (
     [Parameter(Mandatory=$true)]
     [string]$RepoName,
-    [string]$ProjectDir = ".",
     [string]$OrgName = "51Degrees",
     [string]$TranslationRepoName = "pipeline-php-translation"
 )
@@ -32,6 +31,6 @@ if (-not (Test-Path $TranslationRepoName)) {
 }
 
 $env:COMPOSER = "composer.json"
-./php/build-project.ps1 -RepoName $RepoName -ProjectDir $ProjectDir
+./php/build-project.ps1 -RepoName $RepoName
 
 exit $LASTEXITCODE
