@@ -33,12 +33,14 @@ CI builds the Windows binary under the PHP SDK.
 git submodule update --init --recursive
 ```
 
-The `ip-intelligence-cxx` submodule is pinned to `073edb8` (main), the
-reduced-file data format used by the current 4.5 enterprise `.ipi` files. The
-build therefore sets `FIFTYONE_DEGREES_REDUCED_FILE=1` (see `config.m4`). Its
-own nested submodules (`common-cxx`, `ip-graph-cxx`) must also be initialised,
-which the `--recursive` flag does. (For an older pre-#118 commit, which reads
-the 4.4 format, that define must be removed.)
+The `ip-intelligence-cxx` submodule is pinned to `ed621d4` (main), which
+reads data format 4.6 and no other. The build sets
+`FIFTYONE_DEGREES_REDUCED_FILE=1` and
+`FIFTYONE_DEGREES_LARGE_DATA_FILE_SUPPORT=1` (see `config.m4`), and both are
+required, because a 4.6 file declares a profile offset shift and converting
+those offsets to byte positions needs 64 bit arithmetic. Its own nested
+submodules (`common-cxx`, `ip-graph-cxx`) must also be initialised, which the
+`--recursive` flag does.
 
 ## Build
 
