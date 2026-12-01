@@ -14,10 +14,10 @@ scripts below are therefore deliberate no-ops.
 | Script | Called by | Purpose |
 |---|---|---|
 | `setup-environment.ps1` | build-and-test, publish prebuild/test | Set up the PHP version for the build. |
-| `fetch-assets.ps1` | Configure (prefetch), build-and-test, publish test | Download the `.ipi` data files. Must declare **only** parameters named after workflow secrets - the `prefetch_assets` action passes nothing else. |
+| `fetch-assets.ps1` | Configure (prefetch), build-and-test, publish test | Download the `.ipi` data files. Takes no parameters, and fetches the Enterprise file only when common-ci has put the data license key into the environment as `_51DEGREES_LICENSE_KEY`. |
 | `build-project.ps1` | build-and-test | Generate the SWIG wrapper, build the native on-premise extension, clone the translation package, then run the standard PHP build. |
 | `run-unit-tests.ps1` | build-and-test | Run the PHPUnit `Unit` suite. |
-| `run-integration-tests.ps1` | build-and-test, publish test | Run the PHPUnit `Integration` suite with a resource key. |
+| `run-integration-tests.ps1` | build-and-test, publish test | Run the PHPUnit `Integration` suite, with `resource_key` set from `_51DEGREES_RESOURCE_KEY_BESPOKE` when common-ci has put it into the environment. |
 | `run-performance-tests.ps1` | build-and-test, publish test | Only invoked when a matrix entry sets `RunPerformance`. Not yet implemented - see the note in the script. |
 | `get-next-package-version.ps1` | publish configure | Resolve the next semantic version via GitVersion. |
 | `build-package-requirements.ps1` | publish prebuild | No-op: nothing to prepare before packaging a Composer library. |

@@ -19,9 +19,4 @@ jobs:
       # The on-premise build compiles the native extension and the tests load a
       # multi-gigabyte data file, so allow a generous timeout (as .NET does).
       build-test-timeout-minutes: 300
-    secrets:
-      token: ${{ secrets.ACCESS_TOKEN }}
-      DeviceDetection: ${{ secrets.DEVICE_DETECTION_KEY }} # for the mixed examples
-      DeviceDetectionUrl: ${{ secrets.DEVICE_DETECTION_URL }}
-      IpIntelligenceUrl: ${{ secrets.IPI_DATA_FILE_URL }}
-      TestResourceKey: ${{ secrets._51DEGREES_RESOURCE_KEY_BESPOKE }}
+    secrets: inherit

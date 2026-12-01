@@ -7,6 +7,11 @@ name: Example Assets Update
 
 on:
   workflow_dispatch:
+    inputs:
+      dryrun:
+        default: false
+        type: boolean
+        description: Dry Run
   schedule:
     - cron: '0 3 * * 1'
 
@@ -15,5 +20,5 @@ jobs:
     uses: 51Degrees/common-ci/.github/workflows/nightly-example-assets-update.yml@main
     with:
       repo-name: ${{ github.event.repository.name }}
-    secrets:
-      token: ${{ secrets.ACCESS_TOKEN }}
+      dryrun: ${{ inputs.dryrun || false }}
+    secrets: inherit
